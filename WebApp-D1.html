@@ -1,0 +1,445 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --red: #d71c23;
+    --red-dark: #a81419;
+    --red-light: #f9e5e6;
+    --cream: #eae6de;
+    --cream-dark: #d4cfc5;
+    --text-dark: #1a1612;
+    --text-mid: #4a3f35;
+    --text-muted: #7a6f65;
+    --white: #ffffff;
+    --font: 'Poppins', sans-serif;
+  }
+  .app { font-family: var(--font); background: var(--cream); min-height: 100vh; color: var(--text-dark); }
+
+  /* NAV */
+  .nav {
+    background: var(--red);
+    padding: 0 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 62px;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .nav-logo img { height: 38px; width: auto; border-radius: 6px; }
+  .nav-logo-text { line-height: 1.1; }
+  .nav-logo-text strong { color: var(--white); font-size: 15px; font-weight: 700; display: block; }
+  .nav-logo-text span { color: rgba(255,255,255,0.7); font-size: 10px; font-weight: 400; letter-spacing: 0.4px; }
+  .nav-tabs { display: flex; gap: 2px; }
+  .nav-tab {
+    padding: 6px 12px; border-radius: 6px; border: none;
+    background: transparent; color: rgba(255,255,255,0.75);
+    font-family: var(--font); font-size: 12px; cursor: pointer; transition: all 0.15s;
+  }
+  .nav-tab:hover { background: rgba(255,255,255,0.12); color: var(--white); }
+  .nav-tab.active { background: rgba(255,255,255,0.18); color: var(--white); font-weight: 600; }
+  .nav-cta {
+    background: var(--white); color: var(--red); border: none;
+    border-radius: 6px; padding: 7px 15px;
+    font-family: var(--font); font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+
+  /* SCREENS */
+  .screen { display: none; padding: 1.75rem 1.5rem; max-width: 860px; margin: 0 auto; }
+  .screen.active { display: block; }
+
+  /* HERO with texture */
+  .hero {
+    background-color: var(--red);
+    background-image:
+      repeating-linear-gradient(45deg, rgba(0,0,0,0.04) 0px, rgba(0,0,0,0.04) 1px, transparent 1px, transparent 12px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 12px),
+      radial-gradient(ellipse at 85% 30%, rgba(255,255,255,0.08) 0%, transparent 60%);
+    border-radius: 16px; padding: 2.75rem 2.5rem;
+    margin-bottom: 1.75rem; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute;
+    right: -30px; top: -30px;
+    width: 220px; height: 220px; border-radius: 50%;
+    border: 40px solid rgba(255,255,255,0.06);
+  }
+  .hero::after {
+    content: ''; position: absolute;
+    right: 100px; bottom: -70px;
+    width: 140px; height: 140px; border-radius: 50%;
+    border: 30px solid rgba(255,255,255,0.04);
+  }
+  .hero-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 1.25rem; }
+  .hero-logo img { height: 52px; border-radius: 8px; }
+  .hero-logo-words strong { color: var(--white); font-size: 22px; font-weight: 700; display: block; line-height: 1.1; }
+  .hero-logo-words span { color: rgba(255,255,255,0.65); font-size: 12px; font-weight: 400; }
+  .hero p { color: rgba(255,255,255,0.85); font-size: 14px; line-height: 1.7; max-width: 500px; margin-bottom: 1.5rem; }
+  .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-primary { background: var(--white); color: var(--red); border: none; border-radius: 8px; padding: 10px 20px; font-family: var(--font); font-size: 13px; font-weight: 600; cursor: pointer; }
+  .btn-outline { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,0.5); border-radius: 8px; padding: 10px 20px; font-family: var(--font); font-size: 13px; cursor: pointer; }
+
+  /* CARDS */
+  .section-title { font-size: 16px; font-weight: 600; color: var(--text-dark); margin-bottom: 1rem; }
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 1rem; margin-bottom: 1.75rem; }
+  .feat-card {
+    background: var(--white); border-radius: 14px;
+    border: 0.5px solid var(--cream-dark);
+    padding: 1.25rem; cursor: pointer; transition: transform 0.15s;
+  }
+  .feat-card:hover { transform: translateY(-2px); }
+  .feat-icon { font-size: 28px; margin-bottom: 0.75rem; line-height: 1; }
+  .feat-card h3 { font-size: 13px; font-weight: 600; color: var(--text-dark); margin-bottom: 4px; }
+  .feat-card p { font-size: 11.5px; color: var(--text-muted); line-height: 1.55; }
+
+  /* STATS */
+  .stats-row {
+    background: var(--white); border-radius: 14px;
+    border: 0.5px solid var(--cream-dark);
+    padding: 1.25rem; display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.5rem;
+  }
+  .stat { text-align: center; flex: 1; min-width: 90px; }
+  .stat-num { font-size: 26px; font-weight: 700; color: var(--red); }
+  .stat-label { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  /* EDUCATION */
+  .topic-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 1.5rem; }
+  .topic-item {
+    background: var(--white); border-radius: 12px;
+    border: 0.5px solid var(--cream-dark);
+    padding: 0.9rem 1.1rem;
+    display: flex; align-items: center; gap: 1rem; cursor: pointer;
+  }
+  .topic-item:hover { border-color: var(--red); }
+  .topic-emoji { font-size: 22px; flex-shrink: 0; }
+  .topic-info h4 { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+  .topic-info p { font-size: 11.5px; color: var(--text-muted); }
+  .topic-badge { margin-left: auto; background: var(--red-light); color: var(--red-dark); font-size: 10px; font-weight: 500; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
+
+  /* NEWS */
+  .news-list { display: flex; flex-direction: column; gap: 9px; }
+  .news-card { background: var(--white); border-radius: 12px; border: 0.5px solid var(--cream-dark); padding: 1rem 1.1rem; }
+  .news-meta { font-size: 11px; color: var(--text-muted); margin-bottom: 6px; display: flex; gap: 8px; align-items: center; }
+  .news-tag { background: var(--red-light); color: var(--red-dark); padding: 2px 8px; border-radius: 99px; font-size: 10px; font-weight: 500; }
+  .news-card h4 { font-size: 13px; font-weight: 600; line-height: 1.4; margin-bottom: 5px; }
+  .news-card p { font-size: 12px; color: var(--text-muted); line-height: 1.55; }
+
+  /* JOBS */
+  .job-filters { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 1.1rem; }
+  .filter-pill { background: var(--white); border: 0.5px solid var(--cream-dark); border-radius: 99px; padding: 5px 13px; font-size: 11.5px; cursor: pointer; color: var(--text-mid); font-family: var(--font); }
+  .filter-pill.active { background: var(--red); border-color: var(--red); color: var(--white); font-weight: 600; }
+  .job-list { display: flex; flex-direction: column; gap: 9px; }
+  .job-card { background: var(--white); border-radius: 12px; border: 0.5px solid var(--cream-dark); padding: 1rem 1.1rem; }
+  .job-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 5px; }
+  .job-header h4 { font-size: 13px; font-weight: 600; }
+  .job-type { font-size: 10px; background: var(--cream); color: var(--text-mid); padding: 3px 8px; border-radius: 99px; white-space: nowrap; margin-left: 8px; }
+  .job-org { font-size: 11.5px; color: var(--text-muted); margin-bottom: 7px; }
+  .job-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+  .job-tag { font-size: 10px; color: var(--red-dark); background: var(--red-light); padding: 2px 8px; border-radius: 99px; }
+
+  /* COUNSELING */
+  .chat-wrap { background: var(--white); border-radius: 14px; border: 0.5px solid var(--cream-dark); overflow: hidden; margin-bottom: 0.75rem; }
+  .chat-header { background: var(--red); padding: 0.9rem 1.1rem; display: flex; align-items: center; gap: 10px; }
+  .chat-avatar { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .chat-header-info h4 { color: var(--white); font-size: 13px; font-weight: 600; }
+  .chat-header-info p { color: rgba(255,255,255,0.7); font-size: 10.5px; }
+  .online-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; margin-left: auto; flex-shrink: 0; }
+  .chat-messages { padding: 1.1rem; display: flex; flex-direction: column; gap: 9px; min-height: 200px; max-height: 250px; overflow-y: auto; }
+  .msg { max-width: 78%; }
+  .msg.bot { align-self: flex-start; }
+  .msg.user { align-self: flex-end; }
+  .msg-bubble { padding: 8px 12px; border-radius: 12px; font-size: 12.5px; line-height: 1.5; }
+  .msg.bot .msg-bubble { background: var(--cream); color: var(--text-dark); border-radius: 12px 12px 12px 4px; }
+  .msg.user .msg-bubble { background: var(--red); color: var(--white); border-radius: 12px 12px 4px 12px; }
+  .msg-time { font-size: 10px; color: var(--text-muted); margin-top: 3px; padding: 0 4px; }
+  .msg.user .msg-time { text-align: right; }
+  .chat-input-row { display: flex; gap: 8px; padding: 0.8rem 1.1rem; border-top: 0.5px solid var(--cream-dark); align-items: center; }
+  .chat-input { flex: 1; border: 0.5px solid var(--cream-dark); border-radius: 8px; padding: 8px 12px; font-family: var(--font); font-size: 12.5px; background: var(--cream); outline: none; color: var(--text-dark); }
+  .chat-send { background: var(--red); border: none; border-radius: 8px; padding: 8px 16px; color: var(--white); font-family: var(--font); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+  .disclaimer { font-size: 10.5px; color: var(--text-muted); text-align: center; padding: 0.4rem; line-height: 1.55; }
+
+  /* FOOTER */
+  footer {
+    background: var(--text-dark);
+    margin-top: 2.5rem;
+    padding: 1.5rem;
+  }
+  .footer-inner { max-width: 860px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  .footer-brand { display: flex; align-items: center; gap: 10px; }
+  .footer-brand img { height: 32px; border-radius: 5px; }
+  .footer-brand-text strong { color: var(--white); font-size: 13px; font-weight: 700; display: block; }
+  .footer-brand-text span { color: rgba(255,255,255,0.45); font-size: 10px; }
+  .footer-links { display: flex; gap: 10px; align-items: center; }
+  .footer-link {
+    display: flex; align-items: center; gap: 6px;
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-size: 12px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 8px;
+    padding: 6px 12px;
+    transition: background 0.15s;
+    cursor: pointer;
+  }
+  .footer-link:hover { background: rgba(255,255,255,0.14); color: var(--white); }
+  .footer-link .fl-icon { font-size: 15px; }
+  .footer-copy { width: 100%; text-align: center; color: rgba(255,255,255,0.28); font-size: 10px; border-top: 0.5px solid rgba(255,255,255,0.08); padding-top: 1rem; margin-top: 0.5rem; }
+</style>
+
+<div class="app">
+  <nav class="nav">
+    <div class="nav-logo">
+      <img src="C:\Users\gadin\OneDrive\Dokumen\! - LegalKonnect Plats/Logo-Legal_Konnect.png" alt="Legal Konnect Logo">
+      <div class="nav-logo-text">
+        <strong>Legal Konnect.</strong>
+        <span>Legally Konnected</span>
+      </div>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="goTo('home',this)">Home</button>
+      <button class="nav-tab" onclick="goTo('education',this)">Education</button>
+      <button class="nav-tab" onclick="goTo('news',this)">News</button>
+      <button class="nav-tab" onclick="goTo('jobs',this)">Jobs</button>
+      <button class="nav-tab" onclick="goTo('counseling',this)">Counseling</button>
+    </div>
+    <button class="nav-cta">Sign Up</button>
+  </nav>
+
+  <!-- HOME -->
+  <div class="screen active" id="screen-home">
+    <div class="hero">
+      <div class="hero-logo">
+        <img src="C:\Users\gadin\OneDrive\Dokumen\! - LegalKonnect Plats/Logo-Legal_Konnect.png" alt="Legal Konnect">
+        <div class="hero-logo-words">
+          <strong>Legal Konnect.</strong>
+          <span>Legally Konnected</span>
+        </div>
+      </div>
+      <p>Your one-stop platform for legal education, breaking legal news, career opportunities, and free counseling — built for citizens and legal professionals alike.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="goTo('counseling', document.querySelectorAll('.nav-tab')[4])">💬 Free Counseling</button>
+        <button class="btn-outline" onclick="goTo('education', document.querySelectorAll('.nav-tab')[1])">📚 Explore Education</button>
+      </div>
+    </div>
+
+    <p class="section-title">What Legal Konnect offers</p>
+    <div class="cards-grid">
+      <div class="feat-card" onclick="goTo('education', document.querySelectorAll('.nav-tab')[1])">
+        <div class="feat-icon">📚</div>
+        <h3>Legal Education</h3>
+        <p>Structured courses and plain-language guides on your rights and the law.</p>
+      </div>
+      <div class="feat-card" onclick="goTo('news', document.querySelectorAll('.nav-tab')[2])">
+        <div class="feat-icon">📰</div>
+        <h3>Legal News</h3>
+        <p>Stay current with court decisions, legislation, and legal developments.</p>
+      </div>
+      <div class="feat-card" onclick="goTo('jobs', document.querySelectorAll('.nav-tab')[3])">
+        <div class="feat-icon">💼</div>
+        <h3>Job Postings</h3>
+        <p>Legal roles for fresh graduates, paralegals, lawyers, and more.</p>
+      </div>
+      <div class="feat-card" onclick="goTo('counseling', document.querySelectorAll('.nav-tab')[4])">
+        <div class="feat-icon">🤝</div>
+        <h3>Free Counseling</h3>
+        <p>Ask any legal question and get guidance from trained advisors.</p>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat"><div class="stat-num">12,400+</div><div class="stat-label">Citizens helped</div></div>
+      <div class="stat"><div class="stat-num">340+</div><div class="stat-label">Legal articles</div></div>
+      <div class="stat"><div class="stat-num">860+</div><div class="stat-label">Job listings</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Free counseling</div></div>
+    </div>
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="screen" id="screen-education">
+    <p class="section-title">📚 Legal Education</p>
+    <div class="topic-list">
+      <div class="topic-item" onclick="sendPrompt('Tell me about constitutional rights for citizens in Indonesia')">
+        <div class="topic-emoji">🏛️</div>
+        <div class="topic-info"><h4>Constitutional Rights</h4><p>Know your fundamental rights as a citizen</p></div>
+        <div class="topic-badge">Beginner</div>
+      </div>
+      <div class="topic-item" onclick="sendPrompt('Explain criminal law basics in simple terms')">
+        <div class="topic-emoji">⚖️</div>
+        <div class="topic-info"><h4>Criminal Law Basics</h4><p>Understand arrest, charges, and court processes</p></div>
+        <div class="topic-badge">Beginner</div>
+      </div>
+      <div class="topic-item" onclick="sendPrompt('What are property rights and land disputes in law?')">
+        <div class="topic-emoji">🏠</div>
+        <div class="topic-info"><h4>Property & Land Rights</h4><p>Ownership, disputes, and inheritance law</p></div>
+        <div class="topic-badge">Intermediate</div>
+      </div>
+      <div class="topic-item" onclick="sendPrompt('Explain labor law and employee rights')">
+        <div class="topic-emoji">👷</div>
+        <div class="topic-info"><h4>Labor & Employment Law</h4><p>Workers' rights, contracts, and disputes</p></div>
+        <div class="topic-badge">Intermediate</div>
+      </div>
+      <div class="topic-item" onclick="sendPrompt('What is civil litigation and how does the court process work?')">
+        <div class="topic-emoji">📋</div>
+        <div class="topic-info"><h4>Civil Litigation</h4><p>How to pursue or defend a civil lawsuit</p></div>
+        <div class="topic-badge">Advanced</div>
+      </div>
+      <div class="topic-item" onclick="sendPrompt('Explain family law: divorce, custody, and inheritance')">
+        <div class="topic-emoji">👨‍👩‍👧</div>
+        <div class="topic-info"><h4>Family Law</h4><p>Marriage, divorce, child custody, and estates</p></div>
+        <div class="topic-badge">Beginner</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEWS -->
+  <div class="screen" id="screen-news">
+    <p class="section-title">📰 Legal News</p>
+    <div class="news-list">
+      <div class="news-card">
+        <div class="news-meta"><span class="news-tag">🏛️ Supreme Court</span><span>Apr 24, 2026</span></div>
+        <h4>Supreme Court Rules on Digital Privacy in Landmark Case</h4>
+        <p>The court unanimously affirmed that citizens retain the right to digital privacy, setting limits on warrantless data access by authorities.</p>
+      </div>
+      <div class="news-card">
+        <div class="news-meta"><span class="news-tag">📜 Legislation</span><span>Apr 22, 2026</span></div>
+        <h4>New Labor Reform Bill Passes Second Reading in Parliament</h4>
+        <p>The bill introduces expanded protections for gig economy workers, including minimum wage floors and social security entitlements.</p>
+      </div>
+      <div class="news-card">
+        <div class="news-meta"><span class="news-tag">🤲 Human Rights</span><span>Apr 20, 2026</span></div>
+        <h4>Legal Aid Commission Expands Free Services to Rural Areas</h4>
+        <p>Over 200 new legal aid officers will be deployed to underserved regions in a bid to close the justice access gap.</p>
+      </div>
+      <div class="news-card">
+        <div class="news-meta"><span class="news-tag">🏢 Corporate Law</span><span>Apr 18, 2026</span></div>
+        <h4>Regulator Cracks Down on Predatory Lending Practices</h4>
+        <p>New binding guidelines curb interest rates on informal micro-loans following a string of public complaints.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- JOBS -->
+  <div class="screen" id="screen-jobs">
+    <p class="section-title">💼 Legal Job Postings</p>
+    <div class="job-filters">
+      <button class="filter-pill active">All</button>
+      <button class="filter-pill">Entry Level</button>
+      <button class="filter-pill">Mid-Level</button>
+      <button class="filter-pill">Senior</button>
+      <button class="filter-pill">Remote</button>
+      <button class="filter-pill">NGO / Public</button>
+    </div>
+    <div class="job-list">
+      <div class="job-card">
+        <div class="job-header"><h4>👨‍⚖️ Junior Legal Associate</h4><span class="job-type">Full-time</span></div>
+        <div class="job-org">📍 Santoso & Partners Law Firm · Surabaya</div>
+        <div class="job-tags"><span class="job-tag">Entry Level</span><span class="job-tag">Civil Law</span><span class="job-tag">S1 Required</span></div>
+      </div>
+      <div class="job-card">
+        <div class="job-header"><h4>🤝 Legal Aid Volunteer Coordinator</h4><span class="job-type">Contract</span></div>
+        <div class="job-org">📍 Yayasan Bantuan Hukum Merdeka · Remote</div>
+        <div class="job-tags"><span class="job-tag">NGO</span><span class="job-tag">Remote</span><span class="job-tag">Human Rights</span></div>
+      </div>
+      <div class="job-card">
+        <div class="job-header"><h4>🏢 Corporate Counsel</h4><span class="job-type">Full-time</span></div>
+        <div class="job-org">📍 PT Nusantara Energi Tbk · Jakarta</div>
+        <div class="job-tags"><span class="job-tag">Mid-Level</span><span class="job-tag">Corporate</span><span class="job-tag">5+ yrs</span></div>
+      </div>
+      <div class="job-card">
+        <div class="job-header"><h4>🛡️ Public Defender — Criminal Division</h4><span class="job-type">Government</span></div>
+        <div class="job-org">📍 Kementerian Hukum dan HAM · Malang</div>
+        <div class="job-tags"><span class="job-tag">Public Sector</span><span class="job-tag">Criminal</span><span class="job-tag">CPNS</span></div>
+      </div>
+      <div class="job-card">
+        <div class="job-header"><h4>🔍 Legal Research Intern</h4><span class="job-type">Internship</span></div>
+        <div class="job-org">📍 Komnas HAM · Jakarta</div>
+        <div class="job-tags"><span class="job-tag">Internship</span><span class="job-tag">Research</span><span class="job-tag">Human Rights</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COUNSELING -->
+  <div class="screen" id="screen-counseling">
+    <p class="section-title">🤝 Free Legal Counseling</p>
+    <div class="chat-wrap">
+      <div class="chat-header">
+        <div class="chat-avatar">⚖️</div>
+        <div class="chat-header-info">
+          <h4>Legal Konnect Advisor</h4>
+          <p>Trained legal counselor · Confidential</p>
+        </div>
+        <div class="online-dot"></div>
+      </div>
+      <div class="chat-messages" id="chat-msgs">
+        <div class="msg bot">
+          <div class="msg-bubble">Hello! 👋 I'm your free legal counselor from Legal Konnect. Ask me anything — tenancy issues, labor disputes, family law, criminal procedure, or your rights as a citizen. Everything here is confidential.</div>
+          <div class="msg-time">Just now</div>
+        </div>
+      </div>
+      <div class="chat-input-row">
+        <input class="chat-input" id="chat-in" type="text" placeholder="Type your legal question..." onkeydown="if(event.key==='Enter')sendChat()">
+        <button class="chat-send" onclick="sendChat()">Send ➤</button>
+      </div>
+    </div>
+    <div class="disclaimer">⚠️ This service provides general legal information, not formal legal advice. For court matters, please consult a licensed attorney.</div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="/mnt/user-data/uploads/Logo-Legal_Konnect.png" alt="Legal Konnect">
+        <div class="footer-brand-text">
+          <strong>Legal Konnect.</strong>
+          <span>Legally Konnected</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a class="footer-link" href="https://instagram.com" target="_blank">
+          <span class="fl-icon">📸</span> Instagram
+        </a>
+        <a class="footer-link" href="https://x.com" target="_blank">
+          <span class="fl-icon">🐦</span> X (Twitter)
+        </a>
+        <a class="footer-link" href="mailto:hello@legalkonnect.id">
+          <span class="fl-icon">✉️</span> Gmail
+        </a>
+      </div>
+      <div class="footer-copy">© 2026 Legal Konnect. All rights reserved. · Legally Konnected</div>
+    </div>
+  </footer>
+</div>
+
+<script>
+function goTo(screen, tab) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('screen-' + screen).classList.add('active');
+  if (tab) tab.classList.add('active');
+}
+
+function sendChat() {
+  const input = document.getElementById('chat-in');
+  const msgs = document.getElementById('chat-msgs');
+  const text = input.value.trim();
+  if (!text) return;
+  const userMsg = document.createElement('div');
+  userMsg.className = 'msg user';
+  userMsg.innerHTML = `<div class="msg-bubble">${text}</div><div class="msg-time">Just now</div>`;
+  msgs.appendChild(userMsg);
+  input.value = '';
+  msgs.scrollTop = msgs.scrollHeight;
+  setTimeout(() => {
+    const botMsg = document.createElement('div');
+    botMsg.className = 'msg bot';
+    botMsg.innerHTML = `<div class="msg-bubble">Thank you for reaching out 🙏 A Legal Konnect counselor will review your query and respond shortly. For urgent matters, please reach us via our social channels or email.</div><div class="msg-time">Just now</div>`;
+    msgs.appendChild(botMsg);
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 900);
+}
+
+document.querySelectorAll('.filter-pill').forEach(pill => {
+  pill.addEventListener('click', function() {
+    document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
